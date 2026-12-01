@@ -145,7 +145,11 @@
     <div class="wrap">
       <div class="sectionhead">
         <h2>Site verdicts</h2>
-        <a class="link" href="/api/digest.csv" download="kaliabe-flare-digest.csv">Download CSV digest ↓</a>
+        <div class="filter">
+          <input id="siteFilter" class="filter__input" type="search" placeholder="Search field, operator or site id…" aria-label="Search sites by field name, operator or site id" />
+          <span class="sectionhead__aside" id="siteCount" role="status"></span>
+          <a class="link" href="/api/digest.csv" download="kaliabe-flare-digest.csv">Download CSV digest ↓</a>
+        </div>
       </div>
       <div class="tablewrap">
         <table class="table" id="siteTable">

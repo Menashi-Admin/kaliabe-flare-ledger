@@ -66,7 +66,7 @@ async function loadSites() {
   initPlayer();
   renderNational();
   renderWatch();
-  renderTable(SITES.slice(0, 200));
+  renderSiteTable();
   const id = siteFromHash();
   if (id) { $('map').scrollIntoView(); atlas.select(id); }
 }
@@ -186,6 +186,10 @@ $('riseThr').addEventListener('change', renderWatch);
 $('watch').addEventListener('click', (e) => { const b = e.target.closest('[data-site]'); if (b) openSite(b.dataset.site); });
 
 function renderTable(rows) {
+  if (!rows.length) {
+    $('siteBody').innerHTML = '<tr><td colspan="7" class="site-sub">No site matches that search.</td></tr>';
+    return;
+  }
   $('siteBody').innerHTML = rows.map((s) => {
     const on = s.verdict === 'verified_flare';
     const t = s.trend_label || 'stable';
@@ -204,6 +208,28 @@ function renderTable(rows) {
   }).join('');
 }
 $('siteBody').addEventListener('click', (e) => { const b = e.target.closest('[data-site]'); if (b) openSite(b.dataset.site); });
+
+// ---- Site search: field name, operator, state or site id.
+// Punctuation-insensitive, so "Gilli-Gilli", "Gilli Gilli" and "gilligilli" all match the
+// same record. Before this the page's only search was the operator filter, which made a
+// field impossible to look up by name.
+const SITE_LIMIT = 200;
+const norm = (v) => String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9]/g, '');
+const siteHaystack = (s) => norm([s.field_name, s.operator, s.site_id, s.state].filter(Boolean).join(' '));
+
+function renderSiteTable() {
+  const box = $('siteFilter');
+  const q = norm(box ? box.value : '');
+  const hits = q ? SITES.filter((s) => siteHaystack(s).includes(q)) : null;
+  renderTable(hits || SITES.slice(0, SITE_LIMIT));
+  const count = $('siteCount');
+  if (count) {
+    count.textContent = q
+      ? (hits.length === 1 ? '1 site matches' : `${hits.length} sites match`)
+      : `Showing the ${Math.min(SITE_LIMIT, SITES.length)} largest of ${SITES.length} sites · search to find any field`;
+  }
+}
+if ($('siteFilter')) $('siteFilter').addEventListener('input', renderSiteTable);
 
 // ---- Operators: cards (B1 percentile) · league table (B2) · focus panel (A2, C1, C5, F1)
 let operators = [];
