@@ -16,17 +16,17 @@ STAMP="$(date +%s)"
 python3 - "$STAMP" <<'PY'
 import hashlib, re, sys, pathlib
 stamp = sys.argv[1]
-idx = pathlib.Path("web/public/index.html")
-s = idx.read_text(encoding="utf-8")
-for asset in sorted(pathlib.Path("web/public/js").glob("*.js")) + sorted(pathlib.Path("web/public/css").glob("*.css")):
+for idx in [pathlib.Path("web/public/ledger.html"), pathlib.Path("web/public/index.html")]:
+  s = idx.read_text(encoding="utf-8")
+  for asset in sorted(pathlib.Path("web/public/js").glob("*.js")) + sorted(pathlib.Path("web/public/css").glob("*.css")):
     h = hashlib.md5(asset.read_bytes()).hexdigest()[:8]
     rel = asset.relative_to("web/public").as_posix()
     base = re.escape(rel)
     pattern = rf'(src|href)="\./{base}(?:\?v=[^"]*)?"'
     s, n = re.subn(pattern, rf'\1="./{rel}?v={h}.{stamp}"', s)
     if n:
-        print(f"  {rel:22s} -> ?v={h}.{stamp}")
-idx.write_text(s, encoding="utf-8")
+        print(f"  {idx.name}: {rel:22s} -> ?v={h}.{stamp}")
+  idx.write_text(s, encoding="utf-8")
 PY
 
 echo "  deploying..."
@@ -37,7 +37,7 @@ echo "  verifying the alias serves the stamped files..."
 fail=0
 for f in js/app.js js/decision.js js/atlas.js css/base.css; do
   [ -f "web/public/$f" ] || continue
-  want=$(grep -oE "\./$f\?v=[^\"]*" web/public/index.html | head -1 | sed 's/.*?v=//')
+  want=$(grep -oE "\./$f\?v=[^\"]*" web/public/ledger.html | head -1 | sed 's/.*?v=//')
   [ -n "$want" ] || continue
   got=$(curl -s "https://flaretracker.kaliabe.ng/$f?v=$want" | wc -c)
   exp=$(wc -c < "web/public/$f")
@@ -48,7 +48,7 @@ for f in js/app.js js/decision.js js/atlas.js css/base.css; do
     fail=1
   fi
 done
-grep -q 'id="siteFilter"' <(curl -s https://flaretracker.kaliabe.ng/) \
+grep -q 'id="siteFilter"' <(curl -s https://flaretracker.kaliabe.ng/ledger.html) \
   && echo "  ok   search input present on the live page" \
   || { echo "  MISSING search input on the live page"; fail=1; }
 
