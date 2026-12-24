@@ -26,7 +26,10 @@ for page in pub.rglob('*.html'):
     s = s.replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n<meta name="robots" content="noindex, nofollow" />', 1)
     page.write_text(s, encoding='utf-8')
 hdr = pub / '_headers'
-hdr.write_text('/*\n  X-Robots-Tag: noindex, nofollow\n\n' + hdr.read_text(encoding='utf-8'), encoding='utf-8')
+# Pages applies one rule per identical pattern, so add the tag inside the existing /* block.
+h = hdr.read_text(encoding='utf-8')
+h = h.replace('/*\n', '/*\n  X-Robots-Tag: noindex, nofollow\n', 1) if h.startswith('/*\n') else '/*\n  X-Robots-Tag: noindex, nofollow\n\n' + h
+hdr.write_text(h, encoding='utf-8')
 PY
 printf 'User-agent: *\nDisallow: /\n' > "$STAGE/public/robots.txt"
 

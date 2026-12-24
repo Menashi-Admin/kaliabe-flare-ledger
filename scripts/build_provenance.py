@@ -312,8 +312,11 @@ def hm(s):
 
 
 def strip(rows, name):
-    cells = []
+    cells, prev = [], None
     for r in rows:
+        if r['date'][:7] != prev:
+            cells.append(f'<span class="strip__m" aria-hidden="true">{dt.date.fromisoformat(r["date"]).strftime("%b %Y")}</span>')
+            prev = r['date'][:7]
         tip = f"{r['date']}: {LABEL[r['status']]}"
         href = None
         if r['snaps']:
@@ -321,7 +324,7 @@ def strip(rows, name):
         elif r['runs']:
             href = r['runs'][-1]['html_url']
         inner = f'<span class="cell cell--{r["status"]}" title="{esc(tip)}"></span>'
-        cells.append(f'<a href="{esc(href)}" aria-label="{esc(tip)}">{inner}</a>' if href else f'<span aria-label="{esc(tip)}">{inner}</span>')
+        cells.append(f'<a href="{esc(href)}" aria-label="{esc(tip)}">{inner}</a>' if href else f'<span class="cellwrap" aria-label="{esc(tip)}">{inner}</span>')
     return f'<div class="strip" role="list" aria-label="{esc(name)}">{"".join(cells)}</div>'
 
 
@@ -511,7 +514,7 @@ def render(d, t_rows, n_rows):
 <section class="psec" id="freshness">
   <div class="wrap">
     <div class="sectionhead"><h2>Freshness by source</h2></div>
-    <table class="conf-table ptable">
+    <table class="conf-table ptable ptable--fresh">
       <thead><tr><th>Source</th><th>Latest</th><th>Evidence</th></tr></thead>
       <tbody>
         <tr><td>NASA FIRMS VIIRS 375 m NRT</td><td>acquired <span class="nw">{esc(ts(lt["latest_acquisition"]))}</span><br><span class="muted">retrieved <span class="nw">{esc(ts(lt["retrieved"]))}</span></span></td><td>{commit_link(lt["sha"])}, {fmt(lt["rows_in_bbox"])} detections in the box, {fmt(lt["points_24h_at_sites"])} of {fmt(lt["points_24h"])} last-24h points at {lt["sites_detected_24h"]} sites</td></tr>
