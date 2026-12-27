@@ -44,8 +44,8 @@ HEAD = '''<!DOCTYPE html>
   <div class="wrap masthead__inner">
     <div class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name"><a href="/" style="color:inherit;text-decoration:none">Kaliabe Flare Ledger</a></span></div>
     <nav class="nav" aria-label="Primary">
-      <a href="/index.html#map" class="nav__link">Map</a>
-      <a href="/index.html#operators" class="nav__link">Operators</a>
+      <a href="/ledger.html#map" class="nav__link">Map</a>
+      <a href="/ledger.html#operators" class="nav__link">Operators</a>
       <a href="/methodology.html" class="nav__link">Methodology</a>
       <a href="/data.html" class="nav__link">Data</a>
       <a href="/blog/" class="nav__link" aria-current="page">Writing</a>
