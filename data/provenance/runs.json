@@ -1,6 +1,6 @@
 {
  "repo": "Menashi-Admin/kaliabe-flare-ledger",
- "fetched_at": "2026-12-24T15:30:05+00:00",
+ "fetched_at": "2026-12-27T09:32:21+00:00",
  "source": "GitHub REST API, /actions/workflows/{wf}/runs (+ /attempts/{n} for re-runs)",
  "workflows": {
   "live-thermal.yml": [
@@ -920,6 +920,32 @@
       "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
      }
     ]
+   },
+   {
+    "id": 51797805118,
+    "run_number": 70,
+    "run_attempt": 1,
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-25T14:12:46Z",
+    "run_started_at": "2026-12-25T14:12:46Z",
+    "updated_at": "2026-12-25T14:13:00Z",
+    "head_sha": "00eb1edb3715273754d84299f86dc782fcf2c554",
+    "html_url": "https://github.com/Menashi-Admin/kaliabe-flare-ledger/actions/runs/51797805118"
+   },
+   {
+    "id": 51955459118,
+    "run_number": 71,
+    "run_attempt": 1,
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-26T13:37:30Z",
+    "run_started_at": "2026-12-26T13:37:30Z",
+    "updated_at": "2026-12-26T13:37:46Z",
+    "head_sha": "d33ef88a4f351891a5c68be93d3df78054a476de",
+    "html_url": "https://github.com/Menashi-Admin/kaliabe-flare-ledger/actions/runs/51955459118"
    }
   ],
   "news-feed.yml": [
@@ -1793,6 +1819,32 @@
     "updated_at": "2026-12-24T14:50:49Z",
     "head_sha": "4a9912401273f2ec28edb581d41ce18c5cb8b717",
     "html_url": "https://github.com/Menashi-Admin/kaliabe-flare-ledger/actions/runs/51608374247"
+   },
+   {
+    "id": 51801856286,
+    "run_number": 68,
+    "run_attempt": 1,
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-25T14:45:38Z",
+    "run_started_at": "2026-12-25T14:45:38Z",
+    "updated_at": "2026-12-25T14:46:27Z",
+    "head_sha": "37954b554cd064e4f8c8ec74bc3bc3189220c868",
+    "html_url": "https://github.com/Menashi-Admin/kaliabe-flare-ledger/actions/runs/51801856286"
+   },
+   {
+    "id": 51959068176,
+    "run_number": 69,
+    "run_attempt": 1,
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-26T14:09:40Z",
+    "run_started_at": "2026-12-26T14:09:40Z",
+    "updated_at": "2026-12-26T14:10:44Z",
+    "head_sha": "507c54e484465fd1454b6dfe09b91025f4853adb",
+    "html_url": "https://github.com/Menashi-Admin/kaliabe-flare-ledger/actions/runs/51959068176"
    }
   ],
   "ci.yml": [
@@ -1899,6 +1951,32 @@
     "updated_at": "2026-10-18T04:59:18Z",
     "head_sha": "230939b16abbddbf0c1d028ede1187aca6c63c76",
     "html_url": "https://github.com/Menashi-Admin/kaliabe-flare-ledger/actions/runs/39098958185"
+   },
+   {
+    "id": 51616659959,
+    "run_number": 9,
+    "run_attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-24T15:38:53Z",
+    "run_started_at": "2026-12-24T15:38:53Z",
+    "updated_at": "2026-12-24T15:39:19Z",
+    "head_sha": "70ff8cbfd7094280b4a162e5e1b63363577019f0",
+    "html_url": "https://github.com/Menashi-Admin/kaliabe-flare-ledger/actions/runs/51616659959"
+   },
+   {
+    "id": 51617992420,
+    "run_number": 10,
+    "run_attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-24T15:46:55Z",
+    "run_started_at": "2026-12-24T15:46:55Z",
+    "updated_at": "2026-12-24T15:47:16Z",
+    "head_sha": "c7f60b8d612704967f5f8374f8922864ecd4adec",
+    "html_url": "https://github.com/Menashi-Admin/kaliabe-flare-ledger/actions/runs/51617992420"
    }
   ]
  }
