@@ -38,8 +38,30 @@ section[id]{scroll-margin-top:112px}
 /* edge fade so a clipped menu reads as scrollable */
 .nav,.subnav__inner{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 @media(min-width:1000px){.nav,.subnav__inner{-webkit-mask-image:none;mask-image:none}}
-.hero--compact{padding:44px 0 32px}
-.hero--compact .hero__title{margin-bottom:14px}
-.hero--compact .hero__lede{margin-bottom:24px}
-.hero__fine{margin:14px 0 0;color:var(--ink-soft);font-size:.8rem}
-@media(max-width:760px){.hero--compact{padding:28px 0 24px}}
+.hero--compact{padding:36px 0 28px}
+.hero--compact .hero__title{margin:0 0 12px;font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.hero--compact .hero__lede{margin:0 0 18px;font-size:1rem}
+.hero--compact .hero__kicker{margin:0 0 8px}
+.hero--compact .hero__cta{margin-top:0}
+@media(min-width:900px){
+  .hero--compact>.wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:48px;align-items:center}
+  .hero--compact>.wrap>*{grid-column:1}
+  .hero--compact>.wrap>.hero__stats{grid-column:2;grid-row:1 / span 6;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+}
+.hero--compact .stat{padding:12px 14px}
+.hero__fine{margin:26px 0 0;color:var(--ink-soft);font-size:.8rem;max-width:80ch}
+@media(max-width:899px){
+  .hero--compact>.wrap{display:flex;flex-direction:column}
+  .hero--compact .hero__cta{order:3}.hero--compact .hero__proof{order:4}.hero--compact .hero__stats{order:5}
+  .hero--compact .hero__lede{display:none}
+  .hero--compact .hero__stats{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hero--compact .stat{padding:8px 10px}
+  .hero--compact .stat__sub{display:none}
+  .hero--compact .hero__proof{margin-top:12px}
+}
+@media(max-width:760px){
+  .masthead__inner{flex-direction:row!important;align-items:center!important;gap:12px;padding-top:8px!important;padding-bottom:6px!important}
+  .brand__name{display:none}
+  .hero--compact{padding:20px 0 18px}
+}
+.hero--compact+.mapsec,.mapsec{padding-top:28px}
