@@ -37,17 +37,20 @@ HEAD = '''<!DOCTYPE html>
 <meta name="description" content="{desc}" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23b5761e%22/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="/css/base.css" />
+<link rel="stylesheet" href="/css/nav.css" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead__inner">
-    <div class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name"><a href="/" style="color:inherit;text-decoration:none">Kaliabe Flare Ledger</a></span></div>
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Kaliabe Flare Tracker</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="/ledger.html#map" class="nav__link">Map</a>
-      <a href="/ledger.html#operators" class="nav__link">Operators</a>
+      <a href="/" class="nav__link">Map &amp; data</a>
+      <a href="/proof.html" class="nav__link">Proof</a>
       <a href="/methodology.html" class="nav__link">Methodology</a>
-      <a href="/data.html" class="nav__link">Data</a>
+      <a href="/data.html" class="nav__link">Sources</a>
+      <a href="/siting.html" class="nav__link">Siting</a>
+      <a href="/invest.html" class="nav__link">Invest</a>
       <a href="/blog/" class="nav__link" aria-current="page">Writing</a>
     </nav>
   </div>
@@ -56,7 +59,7 @@ HEAD = '''<!DOCTYPE html>
 
 FOOT = '''<footer class="foot"><div class="wrap foot__inner">
   <p>Built by Kaliabe · open data · honest uncertainty.</p>
-  <p class="foot__links"><a href="/methodology.html">Methodology</a> · <a href="/data.html">Data &amp; licences</a> · <a href="/blog/">Writing</a></p>
+  <p class="foot__links"><a href="/">Map &amp; data</a> · <a href="/proof.html">Proof</a> · <a href="/methodology.html">Methodology</a> · <a href="/data.html">Data &amp; licences</a> · <a href="/blog/">Writing</a></p>
 </div></footer>
 </body>
 </html>

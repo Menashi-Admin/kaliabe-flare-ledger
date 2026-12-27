@@ -16,7 +16,7 @@ STAMP="$(date +%s)"
 python3 - "$STAMP" <<'PY'
 import hashlib, re, sys, pathlib
 stamp = sys.argv[1]
-for idx in [pathlib.Path("web/public/ledger.html"), pathlib.Path("web/public/index.html")]:
+for idx in [pathlib.Path("web/public/index.html"), pathlib.Path("web/public/proof.html")]:
   s = idx.read_text(encoding="utf-8")
   for asset in sorted(pathlib.Path("web/public/js").glob("*.js")) + sorted(pathlib.Path("web/public/css").glob("*.css")):
     h = hashlib.md5(asset.read_bytes()).hexdigest()[:8]
@@ -37,7 +37,7 @@ echo "  verifying the alias serves the stamped files..."
 fail=0
 for f in js/app.js js/decision.js js/atlas.js css/base.css; do
   [ -f "web/public/$f" ] || continue
-  want=$(grep -oE "\./$f\?v=[^\"]*" web/public/ledger.html | head -1 | sed 's/.*?v=//')
+  want=$(grep -oE "\./$f\?v=[^\"]*" web/public/index.html | head -1 | sed 's/.*?v=//')
   [ -n "$want" ] || continue
   got=$(curl -s "https://flaretracker.kaliabe.ng/$f?v=$want" | wc -c)
   exp=$(wc -c < "web/public/$f")
@@ -48,7 +48,7 @@ for f in js/app.js js/decision.js js/atlas.js css/base.css; do
     fail=1
   fi
 done
-grep -q 'id="siteFilter"' <(curl -s https://flaretracker.kaliabe.ng/ledger.html) \
+grep -q 'id="siteFilter"' <(curl -s https://flaretracker.kaliabe.ng/) \
   && echo "  ok   search input present on the live page" \
   || { echo "  MISSING search input on the live page"; fail=1; }
 

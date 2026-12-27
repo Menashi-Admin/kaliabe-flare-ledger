@@ -1,0 +1,45 @@
+/* Sticky menu bar on every page, section jump bar on the home page, natural CTAs to proof and method. */
+.masthead{position:sticky;top:0;z-index:1200;background:rgba(245,241,232,.97);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.masthead__inner{flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:20px;flex-wrap:nowrap;padding-top:12px!important;padding-bottom:12px!important}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;flex:0 0 auto}
+.nav{flex-wrap:nowrap!important;gap:20px;overflow-x:auto;white-space:nowrap;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar,.subnav__inner::-webkit-scrollbar{display:none}
+.nav__link{padding:6px 0;border-bottom:2px solid transparent;text-decoration:none!important}
+.nav__link:hover{border-bottom-color:var(--line)}
+.nav__link[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent);text-decoration:none!important}
+.subnav{border-top:1px solid var(--line);background:var(--paper-2)}
+.subnav__inner{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-top:9px;padding-bottom:9px;font-size:.82rem;letter-spacing:.02em}
+.subnav a{color:var(--ink-soft);text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+.subnav a:hover{color:var(--ink)}
+.subnav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+section[id]{scroll-margin-top:112px}
+@media(max-width:760px){
+  .masthead__inner{flex-direction:column!important;align-items:stretch!important;gap:4px;padding-top:9px!important;padding-bottom:4px!important}
+  .nav{gap:18px;padding-bottom:4px;font-size:.9rem}
+  .brand__name{font-size:.95rem}
+  section[id]{scroll-margin-top:118px}
+}
+/* CTAs */
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero__cta .btn{font-size:.92rem;padding:10px 20px}
+.hero__cta .btn--quiet{color:var(--ink)}
+.hero__cta .btn--quiet:hover{color:var(--paper)}
+.hero__proof{margin:12px 0 0;color:var(--ink-soft);font-size:.9rem}
+.hero__proof:empty{display:none}
+.checkband{border-top:1px solid var(--line);background:var(--paper-2);padding:44px 0}
+.checkband h2{margin:0 0 6px}
+.checkband p.lede{margin:0 0 22px;color:var(--ink-soft);max-width:60ch}
+.checkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.checkgrid a{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none}
+.checkgrid a:hover{border-color:var(--accent)}
+.checkgrid strong{font-size:1rem}
+.checkgrid span{color:var(--ink-soft);font-size:.9rem}
+
+/* edge fade so a clipped menu reads as scrollable */
+.nav,.subnav__inner{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+@media(min-width:1000px){.nav,.subnav__inner{-webkit-mask-image:none;mask-image:none}}
+.hero--compact{padding:44px 0 32px}
+.hero--compact .hero__title{margin-bottom:14px}
+.hero--compact .hero__lede{margin-bottom:24px}
+.hero__fine{margin:14px 0 0;color:var(--ink-soft);font-size:.8rem}
+@media(max-width:760px){.hero--compact{padding:28px 0 24px}}

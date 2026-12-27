@@ -1,6 +1,6 @@
 """Build the provenance page (data history) from the git history of this repo.
 
-Every number on web/public/index.html is computed here, at build time, from:
+Every number on web/public/proof.html is computed here, at build time, from:
   * the git history of web/public/data/live/*.json (one commit per FIRMS pull),
   * the git history of web/public/data/news/feed.json (one commit per news pull),
   * data/provenance/runs.json (GitHub Actions run history, written by
@@ -11,7 +11,7 @@ Nothing is typed in by hand. If an input is missing the page says so.
 
 Outputs:
   web/public/data/provenance.json   machine-readable copy of everything shown
-  web/public/index.html             the provenance page (static, no JS needed)
+  web/public/proof.html             the provenance page (static, no JS needed)
 
 Usage: python3 scripts/build_provenance.py
 """
@@ -32,7 +32,7 @@ RUNS = os.path.join(ROOT, 'data/provenance/runs.json')
 REGISTRY = os.path.join(ROOT, 'docs/DATA-SOURCES-REGISTRY.md')
 SEED = os.path.join(ROOT, 'data/gfmr_nigeria_sites_seed.json')
 OUT_JSON = os.path.join(ROOT, 'web/public/data/provenance.json')
-OUT_HTML = os.path.join(ROOT, 'web/public/index.html')
+OUT_HTML = os.path.join(ROOT, 'web/public/proof.html')
 CRON = {'live-thermal.yml': '06:30', 'news-feed.yml': '07:15'}
 BOT = 'kaliabe-live-bot'
 
@@ -427,17 +427,21 @@ def render(d, t_rows, n_rows):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23b5761e%22/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="./css/base.css" />
 <link rel="stylesheet" href="./css/provenance.css" />
+<link rel="stylesheet" href="./css/nav.css" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead__inner">
-    <div class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name"><a href="./" style="color:inherit;text-decoration:none">Kaliabe Flare Tracker</a></span></div>
+    <a class="brand" href="./"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Kaliabe Flare Tracker</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="./" class="nav__link" aria-current="page">Data history</a>
-      <a href="ledger.html" class="nav__link">Ledger</a>
-      <a href="methodology.html" class="nav__link">Method</a>
+      <a href="./" class="nav__link">Map &amp; data</a>
+      <a href="proof.html" class="nav__link" aria-current="page">Proof</a>
+      <a href="methodology.html" class="nav__link">Methodology</a>
       <a href="data.html" class="nav__link">Sources</a>
+      <a href="siting.html" class="nav__link">Siting</a>
+      <a href="invest.html" class="nav__link">Invest</a>
+      <a href="blog/" class="nav__link">Writing</a>
     </nav>
   </div>
 </header>
@@ -560,7 +564,7 @@ python3 scripts/build_provenance.py   # rebuilds this page</pre>
 <footer class="footer">
   <div class="wrap">
     <p>Data: World Bank GFMR, NASA FIRMS / LANCE, NOAA VIIRS Nightfire (EOG). Full list and licences on <a href="data.html">Sources</a>. Code MIT. Built by Kaliabe.</p>
-    <p class="muted">Other analyses on this site (siting, investment screen, commodity costs, writing) are under review and kept off the main navigation: <a href="siting.html">siting</a>, <a href="invest.html">invest</a>, <a href="kcc.html">commodity costs</a>, <a href="blog/">writing</a>.</p>
+    <p class="muted">Back to the <a href="./">map and data</a> · <a href="methodology.html">Methodology</a> · <a href="invest.html">Investment screen</a> · <a href="siting.html">Siting</a> · <a href="blog/">Writing</a></p>
   </div>
 </footer>
 </body>
